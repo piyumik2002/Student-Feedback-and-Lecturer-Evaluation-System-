@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Demonstration Report - Student Feedback System</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --light-bg: #f5f6fa;
+            --border-color: #dcdde1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 800px; /* A4 width approx */
+            margin: 0 auto;
+            padding: 40px;
+            background: #fff;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            page-break-after: always;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .cover-title {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .cover-subtitle {
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        .cover-info {
+            margin-top: 50px;
+            text-align: left;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .cover-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .cover-info strong {
+            display: inline-block;
+            width: 150px;
+            color: var(--primary-color);
+        }
+
+        /* General Typography */
+        h1, h2, h3, h4 {
+            color: var(--primary-color);
+        }
+
+        h1 {
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            page-break-before: always; /* Start new section on new page */
+        }
+        
+        h1:first-of-type {
+            page-break-before: auto;
+        }
+
+        h2 {
+            margin-top: 30px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            background-color: var(--light-bg);
+            padding: 10px 15px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: var(--secondary-color);
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        /* Special Components */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            background: #fff;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        .checklist-item input {
+            margin-right: 15px;
+            transform: scale(1.5);
+        }
+
+        .credential-box {
+            background-color: var(--light-bg);
+            border: 1px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .credential-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .script-box {
+            border-left: 4px solid var(--accent-color);
+            background-color: #fff8f8;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .action-step {
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* Print Specifics */
+        @media print {
+            body { 
+                background-color: #fff; 
+                color: #000;
+            }
+            .container {
+                width: 100%;
+                max-width: none;
+                padding: 0;
+                margin: 0;
+            }
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+            .no-print {
+                display: none;
+            }
+            /* Ensure background colors print */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cover Page -->
+        <div class="cover-page">
+            <div class="cover-title">Student Feedback & Lecturer Evaluation System</div>
+            <div class="cover-subtitle">Project Demonstration Report</div>
+            
+            <div class="cover-info">
+                <p><strong>Date:</strong> <script>document.write(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }))</script></p>
+                <p><strong>Version:</strong> 1.0</p>
+                <p><strong>Developed By:</strong></p>
+                <ul style="list-style-type: none; padding-left: 0;">
+                    <li>HETTIARACHCHI R.P.R. (2021/ICTS/12)</li>
+                    <li>WADUWATHTHA W.A.M. (2021/ICTS/50)</li>
+                    <li>RANASINGHA K.M.A.G.P.K. (2021/ICTS/89)</li>
+                    <li>THUSHANTH T (2021/ICTS/124)</li>
+                    <li>Mr. H.M.C. BHINDAGODA (2020/ICTS/103)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <h1>Table of Contents</h1>
+        <ul>
+            <li><a href="#overview">1. System Overview</a></li>
+            <li><a href="#checklist">2. Pre-Demonstration Checklist</a></li>
+            <li><a href="#credentials">3. Login Credentials</a></li>
+            <li><a href="#features">4. Key Features</a></li>
+            <li><a href="#script">5. Demonstration Script</a></li>
+            <li><a href="#technical">6. Technical Architecture</a></li>
+            <li><a href="#troubleshooting">7. Troubleshooting</a></li>
+        </ul>
+
+        <!-- Section 1: Overview -->
+        <h1 id="overview">1. System Overview</h1>
+        <p>The <strong>Student Feedback & Lecturer Evaluation System</strong> is a comprehensive web-based platform designed to streamline the academic feedback process. It facilitates a transparent and efficient mechanism for collecting student feedback on lecturer performance, analyzing the data, and providing actionable insights for educational quality improvement.</p>
+        
+        <h3>Core Objectives</h3>
+        <ul>
+            <li><strong>Automate Feedback:</strong> Replace paper-based systems with a digital, accessible platform.</li>
+            <li><strong>Analyze Performance:</strong> Provide lecturers with detailed analytics on their teaching effectiveness.</li>
+            <li><strong>Administrative Control:</strong> Give administrators tools to manage courses, users, and view system-wide reports.</li>
+        </ul>
+
+        <!-- Section 2: Checklist -->
+        <h1 id="checklist">2. Pre-Demonstration Checklist</h1>
+        <p>Ensure the following steps are completed before starting the presentation:</p>
+
+        <div class="checklist-item">
+            <input type="checkbox" checked>
+            <div>
+                <strong>XAMPP Services Running</strong><br>
+                <span>Ensure Apache and MySQL modules are started and green in XAMPP Control Panel.</span>
+            </div>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" checked>
+            <div>
+                <strong>Database Connected</strong><br>
+                <span>Verify the `feedback_system` database exists in phpMyAdmin.</span>
+            </div>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" checked>
+            <div>
+                <strong>Application Loaded</strong><br>
+                <span>Open browser to <code>http://localhost/AD_Web</code> to see the login screen.</span>
+            </div>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox">
+            <div>
+                <strong>Test Credentials</strong><br>
+                <span>Verify Admin, Lecturer, and Student logins work correctly (use `fix_passwords.php` if needed).</span>
+            </div>
+        </div>
+
+        <!-- Section 3: Credentials -->
+        <h1 id="credentials">3. Login Credentials</h1>
+        <p>Use these default accounts for the comprehensive demonstration:</p>
+
+        <div class="credential-box">
+            <h3>👮‍♂️ Administrator</h3>
+            <p><strong>User:</strong> <code>admin</code><br>
+            <strong>Pass:</strong> <code>admin123</code></p>
+            <p><em>Full access to user management, course creation, and system reporting.</em></p>
+        </div>
+
+        <div class="credential-box">
+            <h3>👨‍🏫 Lecturer</h3>
+            <p><strong>User:</strong> <code>lecturer1</code><br>
+            <strong>Pass:</strong> <code>lecturer123</code></p>
+            <p><em>View personal feedback, performance analytics, and course lists.</em></p>
+        </div>
+
+        <div class="credential-box">
+            <h3>🎓 Student</h3>
+            <p><strong>User:</strong> <code>student1</code><br>
+            <strong>Pass:</strong> <code>student123</code></p>
+            <p><em>Submit feedback for enrolled courses, view submission history.</em></p>
+        </div>
+
+        <!-- Section 4: Features -->
+        <h1 id="features">4. Key Features to Highlight</h1>
+        
+        <h2>For Students</h2>
+        <ul>
+            <li><strong>User-Friendly Dashboard:</strong> Clean interface showing only enrolled courses.</li>
+            <li><strong>Structured Evaluation:</strong> 5-criteria rating system (1-5 scale) for objective feedback.</li>
+            <li><strong>Confidentiality:</strong> Secure submission process encouraging honest feedback.</li>
+            <li><strong>History:</strong> Ability to review past submissions.</li>
+        </ul>
+
+        <h2>For Lecturers</h2>
+        <ul>
+            <li><strong>Real-Time Analytics:</strong> Immediate access to feedback results.</li>
+            <li><strong>Performance Charts:</strong> Visual representation of strengths and areas for growth.</li>
+            <li><strong>Detailed breakdown:</strong> View specific ratings for Knowledge, Communication, Methodology, etc.</li>
+        </ul>
+
+        <h2>For Administrators</h2>
+        <ul>
+            <li><strong>Centralized Management:</strong> CRUD operations for Users and Courses.</li>
+            <li><strong>Enrollment Management:</strong> flexible assignment of students to courses.</li>
+            <li><strong>System Oversight:</strong> Global statistics and monitoring of feedback completion rates.</li>
+        </ul>
+
+        <!-- Section 5: Script -->
+        <h1 id="script">5. Demonstration Script</h1>
+        <p>Follow this flow for a smooth presentation. Total estimated time: 10-15 minutes.</p>
+
+        <h2>Part 1: Introduction (2 mins)</h2>
+        <div class="script-box">
+            "Good morning. Today we are presenting the Student Feedback & Lecturer Evaluation System. This web platform streamlines how our institution collects and analyzes teaching feedback. It features three distinct roles: Students, Lecturers, and Administrators, each with a tailored dashboard."
+        </div>
+
+        <h2>Part 2: Student View (4 mins)</h2>
+        <p><span class="action-step">Action:</span> Log in as <code>student1</code>.</p>
+        <ul>
+            <li><strong>Show:</strong> The dashboard listing enrolled courses.</li>
+            <li><strong>Action:</strong> Click "Submit Feedback" for a course.</li>
+            <li><strong>Explain:</strong> The 5 rating criteria (Subject Knowledge, Communication, Methodology, Punctuality, Overall).</li>
+            <li><strong>Action:</strong> Select ratings, add a comment like "Great class!", and Submit.</li>
+            <li><strong>Show:</strong> The "View Feedback" section to see the record of submission.</li>
+        </ul>
+        <div class="script-box">
+            "As you can see, the student interface is intuitive. Students can easily rate their lecturers on key performance indicators. The system ensures one feedback per course per student."
+        </div>
+
+        <h2>Part 3: Lecturer View (4 mins)</h2>
+        <p><span class="action-step">Action:</span> Logout, then Log in as <code>lecturer1</code>.</p>
+        <ul>
+            <li><strong>Show:</strong> The Lecturer Dashboard with summary stats (Total Feedback, Avg Rating).</li>
+            <li><strong>Action:</strong> Navigate to "View Feedback". Show the detailed list of student responses.</li>
+            <li><strong>Action:</strong> Go to "Performance Analysis". Show the charts.</li>
+        </ul>
+        <div class="script-box">
+            "Lecturers get immediate insights. The visual charts help them identify their teaching strengths and areas where they might need to adjust their methods."
+        </div>
+
+        <h2>Part 4: Admin View (5 mins)</h2>
+        <p><span class="action-step">Action:</span> Logout, then Log in as <code>admin</code>.</p>
+        <ul>
+            <li><strong>Show:</strong> The Admin Dashboard with system-wide counters.</li>
+            <li><strong>Action:</strong> Briefly show "Users" and "Courses" management pages (Add/Edit buttons).</li>
+            <li><strong>Action:</strong> Show the "Reports" section with global analytics.</li>
+        </ul>
+        <div class="script-box">
+            "Finally, the Admin view gives full control over the system data. Administrators can manage the semester setup, enroll students, and view high-level reports to monitor the institution's academic quality."
+        </div>
+
+        <!-- Section 6: Technical -->
+        <h1 id="technical">6. Technical Architecture</h1>
+        
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Technology</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><strong>Frontend</strong></td>
+                <td>HTML5, CSS3, Bootstrap 5</td>
+                <td>Responsive, modern UI accessible on mobile and desktop.</td>
+            </tr>
+            <tr>
+                <td><strong>Backend</strong></td>
+                <td>PHP 7.4+</td>
+                <td>Robust server-side processing and business logic.</td>
+            </tr>
+            <tr>
+                <td><strong>Database</strong></td>
+                <td>MySQL</td>
+                <td>Relational data storage with normalized schema.</td>
+            </tr>
+            <tr>
+                <td><strong>Security</strong></td>
+                <td>Bcrypt, Prepared Statements</td>
+                <td>Password hashing and protection against SQL injection.</td>
+            </tr>
+            <tr>
+                <td><strong>Visualization</strong></td>
+                <td>Chart.js</td>
+                <td>Interactive JavaScript charts for analytics.</td>
+            </tr>
+        </table>
+
+        <!-- Section 7: Troubleshooting -->
+        <h1 id="troubleshooting">7. Quick Troubleshooting</h1>
+        <ul>
+            <li><strong>Login Fails?</strong> Visit <code>http://localhost/AD_Web/fix_passwords.php</code> to reset test passwords.</li>
+            <li><strong>Database Error?</strong> check XAMPP Control Panel to ensure MySQL is running (Green).</li>
+            <li><strong>404 Error?</strong> Ensure the folder is named <code>AD_Web</code> within <code>htdocs</code>.</li>
+        </ul>
+
+    </div>
+
+    <footer>
+        Generated for Project Demonstration | Student Feedback System
+    </footer>
+
+    <script>
+        // Auto-print prompt when opened (optional, can be annoying so commenting out)
+        // window.onload = function() { setTimeout(function() { window.print(); }, 1000); }
+    </script>
+</body>
+</html>
